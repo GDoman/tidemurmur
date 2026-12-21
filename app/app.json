@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "Tidemurmur",
+    "slug": "tidemurmur",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "backgroundColor": "#031d24",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "com.domangaul.stillwave",
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "com.domangaul.stillwave",
+      "supportsTablet": true
+    },
+    "plugins": [
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false
+        }
+      ],
+      "expo-document-picker",
+      "expo-font"
+    ],
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/icon.png"
+    },
+    "icon": "./assets/icon.png"
+  }
+}

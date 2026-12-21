@@ -1,0 +1,18 @@
+# Tidemurmur: decyzje i weryfikacja
+
+## Na podstawie demonstracji
+
+[Film ok. 08:42](https://www.youtube.com/watch?v=XXIlx_ei9ME&t=522s): jasny, chłodny krajobraz, ciemna lewa typografia, telefon po prawej. [Ok. 08:55](https://www.youtube.com/watch?v=XXIlx_ei9ME&t=535s): ciemny odsłuch. [Ok. 09:20](https://www.youtube.com/watch?v=XXIlx_ei9ME&t=560s): jasny podgląd biblioteki. [Ok. 09:26](https://www.youtube.com/watch?v=XXIlx_ei9ME&t=566s): ruch telefonu na podstawie przewijania i położenia kursora. [Pakiet promptów](https://dub.sh/6-3-astra-prompts): #11 strona produktowa, #12 ruch 3D i przewijanie. To interpretacja obserwacji, nie rekonstrukcja nieznanych detali ani publikacja w sklepach.
+
+- [Impeccable](https://github.com/pbakaus/impeccable/blob/main/.agents/skills/impeccable/SKILL.md): osobne zadanie każdego rozdziału (odbiór marki, rzeczywisty odsłuch, poznanie aplikacji), powściągliwe CTA, jeden system typograficzny.
+- [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/SKILL.md): odcienie srebra, morskiego błękitu i chłodnego tuszu, powtarzalny rytm, kontrast, kontrolki co najmniej 44 × 44 i focus z klawiatury.
+- [No AI Design Slop](https://github.com/MengTo/Skills/blob/main/agent-skills/ui/no-ai-design-slop/SKILL.md): poprawki po obejrzeniu realnej strony (na telefonie dwa przyciski czytelne w jednym rzędzie, bazowy zrzut odtwarzacza w pauzie, spójność z odsłuchem), bez obietnic instalacji, ozdobnych metryk ani generycznych kart funkcji.
+- [Animate Expo](https://github.com/emilkowalski/skills/blob/main/skills/animate-expo/SKILL.md) jako zasady ruchu, [animate](https://github.com/emilkowalski/skills/blob/main/skills/animate/SKILL.md) jako wskazówki webowe, a nie piąty potwierdzony skill autora filmu: transformacje, brak modyfikacji natywnego scrolla, requestAnimationFrame tylko w razie potrzeby, brak przechyłu dla dotyku, wyraźne ręczne przełączniki i wyłączenie animacji w preferencjach ograniczania ruchu. Bez bibliotek animacji, instalacji obcych skilli, komend z repozytoriów i Higgsfield.
+
+## Zweryfikowane
+
+- **11/11 sprawdzeń automatycznych w Chromium** (Playwright), w tym pięć kompletnych przebiegów przy 320, 390, 768, 1024 i 1440 px. Dotyk emulowany przy trzech mniejszych szerokościach; kliknięcia i przeciągnięcie focusu klawiaturą przy pozostałych. Start, pauza, powrót, drugi i trzeci utwór, wyciszenie, oś nagrania z klawiatury, zrzuty, podgląd oraz kotwice i powrót na początek. Kontrola bocznego overflow także na układzie poziomym 844 × 390.
+- Faktycznie zdekodowany sygnał audio w trzech utworach (ostatni pomiar szczytu PCM ok. 0,26/0,27/0,22). Pojedynczy element audio, brak autoplay i pobierania MP3 przed akcją. Po zasymulowanym braku pliku czytelny błąd oraz prawidłowe przełączenie do następnego. Potwierdzone odtwarzanie przez HTTP i po otwarciu z dysku.
+- Zmiana macierzy 3D po ruchu precyzyjnego wskaźnika i scrollu, zmiana ekranu w przyklejonej sekcji, statyczna wersja od pierwszego malowania przy reduced motion i reakcja na przełączenie ustawienia w trakcie sesji. Niezależne przyciski pokazują wszystkie ekrany w trybie statycznym oraz na dotyku.
+- Brak nieprzewidzianych błędów konsoli, niedostępnych zasobów i zapytań do zewnętrznych usług. Plansza z desktopu i telefonu oraz 163 klatki z przeglądarki do klipu 6,8 s.
+- Testy są automatyzowane w Chromium; nie weryfikowano fizycznego telefonu, czytników ekranu ani Safari/Firefox. Zabezpieczenia odtwarzania z dysku zależą od przeglądarki, dlatego jest alternatywa przez lokalny serwer. Podgląd na stronie nie włącza natywnej aplikacji.

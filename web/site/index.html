@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en" id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tidemurmur — Ambient listening</title>
+    <meta
+      name="description"
+      content="Three original ambient soundscapes and a quieter kind of music player. Listen to the Tidemurmur demo."
+    />
+    <meta name="theme-color" content="#111d2a" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/dm-400.woff"
+      as="font"
+      type="font/woff"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="wave-data.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <svg class="symbol" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="wave" viewBox="0 0 30 30">
+        <path
+          d="M2 9c5 0 5-4 9-4s5 5 9 5 5-4 8-4M2 17c5 0 5-4 9-4s5 5 9 5 5-4 8-4M2 25c5 0 5-4 9-4s5 5 9 5 5-4 8-4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path
+          d="M8 5a.7.7 0 0 1 1.1-.6l11 6.9a.8.8 0 0 1 0 1.4l-11 6.9a.7.7 0 0 1-1.1-.6Z"
+          fill="currentColor"
+        />
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24">
+        <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" />
+        <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" />
+      </symbol>
+      <symbol id="down" viewBox="0 0 24 24">
+        <path
+          d="M12 4v15m0 0 5-5m-5 5-5-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-width="1.45"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="next" viewBox="0 0 24 24">
+        <path d="M5 6.5 15 12 5 17.5z" fill="currentColor" />
+        <path
+          d="M17 6.5v11"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="prev" viewBox="0 0 24 24">
+        <g transform="translate(24 0) scale(-1 1)">
+          <path d="M5 6.5 15 12 5 17.5z" fill="currentColor" />
+          <path
+            d="M17 6.5v11"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+          />
+        </g>
+      </symbol>
+      <symbol id="volume" viewBox="0 0 24 24">
+        <path
+          d="M3 9v6h4l5 4V5L7 9zm13 .5a3.5 3.5 0 0 1 0 5m2.8-8a7.5 7.5 0 0 1 0 11"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.4"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="muted" viewBox="0 0 24 24">
+        <path
+          d="M3 9v6h4l5 4V5L7 9zm13 1 5 4m0-4-5 4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.4"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+      </symbol>
+    </svg>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <nav class="wrap navigation" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Tidemurmur home"
+          ><svg class="icon"><use href="#wave" /></svg
+          ><span>Tidemurmur</span></a
+        >
+        <div class="page-links">
+          <a href="#sound">Soundscapes</a><a href="#player">The player</a>
+        </div>
+        <a class="nav-action" href="#listen"
+          ><svg class="icon"><use href="#play" /></svg> Listen</a
+        >
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <picture aria-hidden="true" class="hero-picture">
+          <source
+            media="(max-width: 720px)"
+            srcset="assets/sliver-small.webp"
+          />
+          <img
+            src="assets/sliver.webp"
+            width="1672"
+            height="941"
+            alt=""
+            fetchpriority="high"
+          />
+        </picture>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="wrap hero-frame">
+          <div class="hero-body">
+            <div class="hero-copy">
+              <div class="eyebrow">
+                <span class="rule"></span> An ambient music player
+              </div>
+              <h1 id="hero-title">
+                A quieter way<br />
+                to listen.
+              </h1>
+              <p>
+                Original soundscapes for the moments<br class="wide-break" />
+                you want to move a little slower.
+              </p>
+              <div class="start">
+                <button
+                  type="button"
+                  class="hero-primary"
+                  data-toggle
+                  aria-label="Play Lunar Tide"
+                >
+                  <svg class="icon"><use href="#play" /></svg
+                  ><span data-hero-label>Play soundscape</span>
+                </button>
+                <a class="hero-secondary" href="#player"
+                  >App preview <span aria-hidden="true">↗</span></a
+                >
+              </div>
+              <p id="hero-error" role="status" hidden></p>
+              <noscript
+                ><p class="noscript-note">
+                  Enable JavaScript for the player, or
+                  <a href="assets/lunar.mp3">open Lunar Tide</a>.
+                </p></noscript
+              >
+            </div>
+            <figure
+              class="hero-phone"
+              aria-label="Preview of the Tidemurmur mobile player"
+            >
+              <div class="hero-device device">
+                <div class="device-back" aria-hidden="true">
+                  <div class="camera"><i></i><i></i><i></i></div>
+                  <svg class="icon"><use href="#wave" /></svg>
+                </div>
+                <div class="edge edge-left"></div>
+                <div class="edge edge-right"></div>
+                <div class="device-front">
+                  <div class="lens" aria-hidden="true"></div>
+                  <img
+                    class="screen show"
+                    src="assets/phone-front.webp"
+                    width="390"
+                    height="844"
+                    fetchpriority="high"
+                    alt="The Tidemurmur mobile player shows Lunar Tide over a moonlit wave."
+                  />
+                  <span class="home-bar" aria-hidden="true"></span>
+                </div>
+              </div>
+            </figure>
+          </div>
+          <div class="hero-foot">
+            <a href="#sound" class="explore mono"
+              ><svg class="icon"><use href="#down" /></svg> Scroll to listen</a
+            >
+            <div class="hero-divider" aria-hidden="true"></div>
+            <div class="scene">
+              <span class="scene-dot"></span><span class="mono">01 / 03</span
+              ><strong>Morning mist</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="sound" id="sound" aria-labelledby="sound-title">
+        <div class="wrap">
+          <div class="sound-header">
+            <div>
+              <div class="eyebrow">
+                <span class="rule"></span> 01 / THE SOUNDSCAPES
+              </div>
+              <h2 id="sound-title">Listen to Tidemurmur.</h2>
+            </div>
+            <p>
+              Three original recordings. Put on headphones, if you have them,
+              and find the one that fits your moment.
+            </p>
+          </div>
+          <div class="tracks">
+            <article class="track">
+              <img
+                src="assets/lunar.webp"
+                width="620"
+                height="1344"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="track-number mono">01 <span> / </span> 1:12</span>
+              <div class="track-foot">
+                <div>
+                  <h3>Lunar Tide</h3>
+                  <span class="artist">Nora Vale</span>
+                </div>
+                <button
+                  type="button"
+                  class="circle track-play"
+                  data-track="0"
+                  aria-label="Play Lunar Tide"
+                >
+                  <svg class="icon"><use href="#play" /></svg>
+                </button>
+              </div>
+            </article>
+            <article class="track">
+              <img
+                src="assets/water.webp"
+                width="620"
+                height="1344"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="track-number mono">02 <span> / </span> 1:20</span>
+              <div class="track-foot">
+                <div>
+                  <h3>Still Water</h3>
+                  <span class="artist">Eli Marlow</span>
+                </div>
+                <button
+                  type="button"
+                  class="circle track-play"
+                  data-track="1"
+                  aria-label="Play Still Water"
+                >
+                  <svg class="icon"><use href="#play" /></svg>
+                </button>
+              </div>
+            </article>
+            <article class="track">
+              <img
+                src="assets/pine.webp"
+                width="620"
+                height="1344"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="track-number mono">03 <span> / </span> 1:36</span>
+              <div class="track-foot">
+                <div>
+                  <h3>Pine Island</h3>
+                  <span class="artist">North Cove</span>
+                </div>
+                <button
+                  type="button"
+                  class="circle track-play"
+                  data-track="2"
+                  aria-label="Play Pine Island"
+                >
+                  <svg class="icon"><use href="#play" /></svg>
+                </button>
+              </div>
+            </article>
+          </div>
+          <div
+            class="listen"
+            id="listen"
+            tabindex="-1"
+            aria-label="Soundscape player"
+          >
+            <div class="record">
+              <img
+                id="record-art"
+                src="assets/lunar.webp"
+                width="620"
+                height="1344"
+                alt=""
+                loading="lazy"
+              />
+              <div class="record-text">
+                <strong id="record-title">Lunar Tide</strong
+                ><span id="record-artist">Nora Vale</span>
+              </div>
+            </div>
+            <div class="timeline">
+              <div class="waveform" aria-hidden="true"></div>
+              <label class="sr" for="seek">Seek</label>
+              <input
+                id="seek"
+                type="range"
+                min="0"
+                max="72"
+                value="0"
+                step="0.1"
+                aria-valuetext="0:00 of 1:12"
+              />
+              <div class="time mono">
+                <span id="elapsed">0:00</span><span id="duration">1:12</span>
+              </div>
+            </div>
+            <div class="controls">
+              <button
+                type="button"
+                id="previous"
+                class="audio-button"
+                aria-label="Previous track"
+              >
+                <svg class="icon"><use href="#prev" /></svg>
+              </button>
+              <button
+                type="button"
+                data-toggle
+                class="circle transport-play"
+                aria-label="Play Lunar Tide"
+              >
+                <svg class="icon"><use href="#play" /></svg>
+              </button>
+              <button
+                type="button"
+                id="next-track"
+                class="audio-button"
+                aria-label="Next track"
+              >
+                <svg class="icon"><use href="#next" /></svg>
+              </button>
+              <button
+                type="button"
+                id="mute"
+                class="audio-button"
+                aria-label="Mute"
+              >
+                <svg class="icon"><use href="#volume" /></svg>
+              </button>
+            </div>
+            <div id="audio-error" role="alert" hidden></div>
+            <audio id="audio" preload="none"></audio>
+          </div>
+        </div>
+      </section>
+      <section class="walkthrough" id="player" aria-labelledby="player-title">
+        <div class="stage">
+          <div class="stage-grid wrap">
+            <div class="stage-info">
+              <div class="eyebrow">
+                <span class="rule"></span> Inside Tidemurmur
+              </div>
+              <h2 id="player-title">
+                The art of<br />
+                tuning out.
+              </h2>
+              <div id="view-description" class="description">
+                <h3 id="view-title">The full-screen player</h3>
+                <p id="view-copy">
+                  A landscape fills the display. The waveform follows the music,
+                  and the rest fades into the background.
+                </p>
+              </div>
+              <div class="steps" role="group" aria-label="App previews">
+                <button
+                  type="button"
+                  aria-label="Show player"
+                  aria-pressed="true"
+                  data-step="0"
+                >
+                  01
+                </button>
+                <button
+                  type="button"
+                  aria-label="Show library"
+                  aria-pressed="false"
+                  data-step="1"
+                >
+                  02
+                </button>
+                <button
+                  type="button"
+                  aria-label="Show sleep timer"
+                  aria-pressed="false"
+                  data-step="2"
+                >
+                  03
+                </button>
+              </div>
+            </div>
+            <figure class="phone-scene">
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <div class="phone-aura"></div>
+              <div class="phone-field">
+                <div class="device">
+                  <div class="device-back" aria-hidden="true">
+                    <div class="camera"><i></i><i></i><i></i></div>
+                    <svg class="icon"><use href="#wave" /></svg>
+                  </div>
+                  <div class="edge edge-left"></div>
+                  <div class="edge edge-right"></div>
+                  <div class="device-front">
+                    <div class="lens" aria-hidden="true"></div>
+                    <img
+                      class="screen show"
+                      src="assets/phone-front.webp"
+                      width="390"
+                      height="844"
+                      loading="lazy"
+                      decoding="async"
+                      alt="Tidemurmur app: moonlit wave behind the Lunar Tide player with a waveform and playback controls."
+                    />
+                    <img
+                      class="screen"
+                      src="assets/phone-collection.webp"
+                      width="390"
+                      height="844"
+                      loading="lazy"
+                      decoding="async"
+                      alt="Tidemurmur app: light library with small album covers and Favorites and Imports tabs."
+                    />
+                    <img
+                      class="screen"
+                      src="assets/phone-sleep.webp"
+                      width="390"
+                      height="844"
+                      loading="lazy"
+                      decoding="async"
+                      alt="Tidemurmur app: sleep timer offering a number of minutes or the end of the current track."
+                    />
+                    <span class="home-bar" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+              <figcaption class="mono">
+                <span id="figure-index">01</span> / 03
+                <span class="figure-line"></span>
+                <span id="figure-name">Now playing</span>
+              </figcaption>
+            </figure>
+            <aside class="stage-mark" aria-hidden="true">
+              <span class="step-index">01</span><span class="step-rail"></span
+              ><span class="mono">APP PREVIEW</span>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <section class="coda" aria-labelledby="coda-title">
+        <div class="wrap">
+          <div>
+            <p class="eyebrow">
+              <span class="rule"></span> Tidemurmur · Listening demo
+            </p>
+            <h2 id="coda-title">Stay a little longer.</h2>
+          </div>
+          <a class="hero-secondary" href="#listen"
+            ><svg class="icon"><use href="#play" /></svg> Open the player</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        <a class="brand" href="#top" aria-label="Tidemurmur home"
+          ><svg class="icon"><use href="#wave" /></svg
+          ><span>Tidemurmur</span></a
+        >
+        <span class="footnote">An independent ambient listening demo.</span>
+        <a class="back mono" href="#top"
+          >Back to top <svg class="icon"><use href="#down" /></svg
+        ></a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "tidemurmur-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node tools/test.mjs",
+    "gallery": "node tools/gallery.mjs",
+    "motion": "node tools/motion.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}

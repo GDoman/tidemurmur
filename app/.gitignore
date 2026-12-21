@@ -1,0 +1,11 @@
+node_modules/
+.expo/
+dist/
+dist-native/
+playwright-report/
+test-results/
+screens/
+*.log
+.env*
+android/
+ios/

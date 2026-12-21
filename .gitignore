@@ -1,0 +1,17 @@
+node_modules/
+.expo/
+.dart_tool/
+**/build/
+**/dist/
+**/dist-native/
+**/dist-pages/
+**/site/demo/
+**/qa-output/
+.merged-export/
+*.apk
+*.ipa
+*.aab
+*.keystore
+*.p12
+.env
+.env.*

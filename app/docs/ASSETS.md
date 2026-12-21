@@ -1,0 +1,9 @@
+# Multimedia i pochodzenie
+
+- **Lunar Tide** 1:12, **Still Water** 1:20, **Pine Island** 1:36. Trzy autorskie kompozycje generowane matematycznie: synteza addytywna, obwiednie, modulacja, przestrzeń stereo i filtrowany szum. Bez próbek z cudzych nagrań. Nazwy wykonawców w demo są fikcyjne. Pliki MP3 32 kHz, stereo 112 kb/s i przebiegi RMS są częścią projektu. Można je wykorzystywać i rozpowszechniać bez opłat i obowiązku podpisu. Nowo utworzony materiał audio i skrypt kompozycji są udostępnione na zasadach [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+- Opcjonalna regeneracja: z katalogu głównego projektu wykonaj **python scripts/compose.py** w środowisku zawierającym NumPy, SciPy i FFmpeg z libmp3lame. To lokalny skrypt źródłowy projektu. Nadpisuje trzy pliki MP3 i assets/waves.json. Każdy przebieg to 86 równych okien z dekodowanego pliku, z normalizacją energii i korektą kontrastu.
+- Trzy oryginalne pionowe obrazy wygenerowane do tego projektu narzędziem OpenAI, zapisane w JPEG: załamująca się fala przy księżycu, jezioro ze słońcem nad pasmami gór, skalista wyspa z sosnami we mgle. Bez wycinków filmu, grafik referencyjnych, Pinterest ani zewnętrznej usługi dołączanej do aplikacji. Oryginalny znak wektorowy: assets/icon.svg i wyrenderowana wersja PNG.
+- DM Sans: SIL OFL 1.1, [treść licencji](licenses/DM-Sans.txt), pliki fontu są dołączane przy budowaniu z pakietu npm. Ikony sterowania: [Lucide](licenses/Lucide.txt). Biblioteki zachowują własne licencje.
+- [Film Codesistency](https://www.youtube.com/watch?v=XXIlx_ei9ME&t=423s) oraz [pakiet promptów wskazany przez autora](https://dub.sh/6-3-astra-prompts) są odniesieniami projektowymi. To niezależna implementacja inspirowana pokazem, nie oryginalny kod, nagrania ani wierna rekonstrukcja nieznanych parametrów ruchu.
+
+Fonty TTF używane bezpośrednio przez aplikację znajdują się w assets/fonts. Są to niezmienione wydania DM Sans z wymienionego pakietu, objęte załączoną licencją.
